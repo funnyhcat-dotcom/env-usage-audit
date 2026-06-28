@@ -1,0 +1,21 @@
+{
+  "name": "env-usage-audit",
+  "version": "0.1.0",
+  "description": "Find environment variables used in code but missing from .env.example.",
+  "type": "module",
+  "bin": {
+    "env-usage-audit": "bin/env-usage-audit.js",
+    "envaudit": "bin/env-usage-audit.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node bin/env-usage-audit.js --help && node bin/env-usage-audit.js examples --env examples/.env.example --format text && node bin/env-usage-audit.js examples --env examples/.env.example --format json > /tmp/env-usage-audit.json && node -e \"JSON.parse(require('fs').readFileSync('/tmp/env-usage-audit.json','utf8'))\""
+  },
+  "keywords": ["env", "dotenv", "cli", "developer-tools", "audit", "configuration", "nodejs"],
+  "author": "Funny HCat",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "repository": { "type": "git", "url": "git+https://github.com/funnyhcat-dotcom/env-usage-audit.git" },
+  "bugs": { "url": "https://github.com/funnyhcat-dotcom/env-usage-audit/issues" },
+  "homepage": "https://github.com/funnyhcat-dotcom/env-usage-audit#readme"
+}
